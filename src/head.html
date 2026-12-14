@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridiron Dynasty</title>
+<meta name="claude:search" content="Gridiron Dynasty is a text-and-menus college football coaching game covering every FBS and FCS school with 105-player rosters. You start as a head coach or a coordinator with an archetype and skill trees, recruit against real recruiting-service star counts, work the transfer portal, manage school upgrades and an NIL budget, schedule money games, survive the coaching carousel, and chase two 24-team playoffs. It looks like a stadium scoreboard on a turf-green band, in the spirit of college football coaching sims and dynasty modes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0eb,#0d1310);--card:light-dark(#ffffff,#161e1a);--ink:light-dark(#111713,#edf2ee);--mut:light-dark(#566159,#98a69e);--line:light-dark(#d9ded7,#28332d);--turf:#1c5a38;--turf2:#164a2d;--chalk:#f4f6f2;--tc:#1c5a38;--tct:#fff;--good:light-dark(#167246,#4cc38a);--bad:light-dark(#b42318,#ff7a6e);--hi:light-dark(#fff6d6,#2c2a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:26px;margin:0 0 10px}h3{font-size:20px;margin:0 0 8px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
+button.pri{background:var(--tc);color:var(--tct);border-color:transparent}button:disabled{opacity:.45;cursor:not-allowed}
+pre,.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lnk{background:none;border:0;padding:0;min-height:0;font-weight:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-align:start;border-radius:4px}.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;overflow:auto;padding:12px}.ov .card{max-width:620px;margin:32px auto}.attrs{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0}.at{display:grid;grid-template-columns:7.5em 1fr 2em;align-items:center;gap:6px;font-size:13px}.at b{text-align:right}@media(max-width:420px){.attrs{grid-template-columns:1fr}}</style>
+<style>
+.gr{display:inline-block;min-width:2.3em;text-align:center;font:700 14px/1.6 "Barlow Condensed",sans-serif;border-radius:6px;padding:0 4px;color:#fff;background:#6b7280}
+.gr.gA{background:#15803d}.gr.gB{background:#4d7c0f}.gr.gC{background:#a16207}.gr.gD{background:#c2410c}.gr.gF{background:#b91c1c}.gr.bad{outline:2px solid var(--bad);outline-offset:1px}
+.pris{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0;font-size:14px}.pri-i{display:inline-flex;gap:6px;align-items:center}
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:6px 14px}.grades div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}
+.skill{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.skill button{flex:none}
+.pips{display:inline-flex;gap:3px;vertical-align:middle}.pips i{width:10px;height:10px;border-radius:50%;border:2px solid var(--tc)}.pips i.on{background:var(--tc)}
+.calls button small{color:inherit;opacity:.8}
+</style>
+</head>
+<body>
+<style>
+.bar{background:var(--turf);color:var(--chalk);position:sticky;top:0;z-index:5;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.bar .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{font:800 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.logo b{color:#ffd23f}
+.wk{margin-inline-start:auto;font-size:14px;opacity:.9;text-align:end}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1100px;margin:auto;padding:0 12px 8px;scrollbar-width:none}
+nav button{flex:none;background:transparent;color:var(--chalk);border:0;min-height:40px;padding:6px 12px;border-radius:999px;font-weight:600;opacity:.85}
+nav button.on{background:var(--chalk);color:var(--turf2);opacity:1}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mut{color:var(--mut)}.sm{font-size:14px}.r{text-align:end}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
+.good{color:var(--good)}.bad{color:var(--bad)}.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--tc)}
+</style>
+<header class="bar"><div class="in"><div class="logo">GRIDIRON <b>DYNASTY</b></div><div class="wk" id="wk"></div></div><nav id="nav"></nav></header>
+<main id="view"><p class="mut">Loading the stadium…</p></main>
+
+<style>
+.hero{background:var(--tc);color:var(--tct);border-radius:16px;padding:22px 20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.09) 46px 48px);pointer-events:none}
+.hero h1{font-size:clamp(36px,8vw,52px)}.hero .sub{font-size:17px;opacity:.92;margin-top:6px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}.stats div{font-size:13px;opacity:.9}.stats b{display:block;font:700 28px/1 "Barlow Condensed",sans-serif}
+.start{background:var(--turf);color:var(--chalk);border-radius:18px;padding:28px 22px;margin-bottom:16px;background-image:repeating-linear-gradient(90deg,var(--turf) 0 60px,var(--turf2) 60px 120px)}
+.start h1{font-size:clamp(40px,10vw,64px)}.start p{max-width:60ch;font-size:17px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.tbtn{display:flex;align-items:center;gap:10px;text-align:start;padding:10px 12px;border-radius:12px;width:100%}
+.tbtn .sw{width:34px;height:34px;border-radius:8px;flex:none;display:grid;place-items:center;font:700 12px "Barlow Condensed";}
+.tbtn .pr{margin-inline-start:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+</style>
+
+<style>
+.sb{background:#0b0f0d;color:#f2f5f0;border-radius:16px;padding:14px;margin-bottom:12px}
+.sbt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.side{display:flex;align-items:center;gap:10px}.side.r{flex-direction:row-reverse;text-align:end}
+.side .ab{font:800 22px/1 "Barlow Condensed";padding:6px 8px;border-radius:8px;min-width:58px;text-align:center}
+.side .sc{font:800 clamp(40px,11vw,60px)/1 "Barlow Condensed";color:#ffd23f;font-variant-numeric:tabular-nums}
+.side .ps{width:10px;height:10px;border-radius:50%;background:#ffd23f;visibility:hidden}.side .ps.on{visibility:visible}
+.clock{text-align:center;font:700 20px/1.1 "Barlow Condensed"}.clock small{display:block;font-size:14px;opacity:.75}
+.situ{text-align:center;margin-top:10px;font:700 20px "Barlow Condensed";letter-spacing:.02em}
+.field{position:relative;height:42px;margin-top:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#1f6a40 0 8.333%,#1b5e39 8.333% 16.666%);overflow:hidden}
+.field .ez{position:absolute;top:0;bottom:0;width:8.333%}.field .ball{position:absolute;top:50%;width:14px;height:9px;margin:-4.5px 0 0 -7px;background:#8a4b22;border-radius:50%;border:1px solid #fff}
+.field .fd{position:absolute;top:0;bottom:0;width:2px;background:#ffd23f}.field .los{position:absolute;top:0;bottom:0;width:2px;background:#6fb7ff}
+.last{font-size:18px;font-weight:600;margin:12px 2px}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:10px}
+.calls button{min-height:56px;text-align:start;line-height:1.2}.calls button small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.log{list-style:none;padding:0;margin:0}.log li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.log li.big{font-weight:700}.log .q{color:var(--mut);font-size:13px;margin-inline-end:6px}
+</style>
+
+<style>
+.rc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--card)}
+.rc.mine{border-color:var(--tc);box-shadow:inset 4px 0 0 var(--tc)}
+.rc .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.rc .nm{font-weight:700;font-size:17px}.stars{color:#d99a00;letter-spacing:1px}
+.ints{display:grid;gap:4px;margin:8px 0}.ints .it{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.ints .it .meter i{background:var(--mut)}.ints .it.me .meter i{background:var(--tc)}.ints .it.me{font-weight:700}
+.rc .acts{display:flex;gap:6px;flex-wrap:wrap}.rc .acts button{min-height:40px;padding:6px 10px;font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin-bottom:12px}
+select,input[type=text],textarea{color:var(--ink);min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 10px;width:100%}
+.rbar{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+tr.st td{font-weight:600}tr.grp td{background:var(--bg);font:700 15px "Barlow Condensed";letter-spacing:.03em}
+tr.me td{background:var(--hi)}
+.note{font-size:13px;color:var(--mut)}
+</style>
+
